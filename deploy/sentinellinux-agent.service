@@ -1,0 +1,19 @@
+[Unit]
+Description=SentinelLinux Cekirdek Telemetri ve Guvenlik Ajani
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sentinellinux
+ExecStart=/usr/bin/python3 -m agent.main
+Restart=on-failure
+RestartSec=3
+MemoryMax=50M
+CPUQuota=5%
+NoNewPrivileges=true
+Environment=SENTINEL_POLL_INTERVAL=2.0
+Environment=SENTINEL_WS_URL=ws://127.0.0.1:8000/ws/agent
+
+[Install]
+WantedBy=multi-user.target
